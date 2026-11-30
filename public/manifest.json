@@ -1,0 +1,16 @@
+{
+  "name": "SAVO - Finanzas Personales",
+  "short_name": "SAVO",
+  "description": "Plataforma de gestión de presupuestos y finanzas personales",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B1310",
+  "theme_color": "#057A55",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    }
+  ]
+}

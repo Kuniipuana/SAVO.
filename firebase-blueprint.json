@@ -1,0 +1,195 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Perfil privado del usuario autenticado en SAVO.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Identificador único de Firebase Auth.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Nombre completo del usuario.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Correo electrónico verificado del usuario.",
+          "maxLength": 160
+        },
+        "provider": {
+          "type": "string",
+          "description": "Proveedor principal de autenticación.",
+          "maxLength": 40
+        },
+        "acceptedTerms": {
+          "type": "boolean",
+          "description": "Indica aceptación de términos y política de privacidad."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Marca temporal del servidor en la creación."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Marca temporal del servidor en la última actualización."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "provider",
+        "acceptedTerms",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MonthlyBudget": {
+      "title": "MonthlyBudget",
+      "description": "Presupuesto base mensual configurado por el usuario.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID del propietario del presupuesto.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "monthId": {
+          "type": "string",
+          "description": "Identificador del mes presupuestado.",
+          "enum": ["nov-2026", "oct-2026"],
+          "maxLength": 20
+        },
+        "monthlyBudget": {
+          "type": "number",
+          "description": "Monto del presupuesto mensual base en COP."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Marca temporal del servidor al actualizar."
+        }
+      },
+      "required": ["userId", "monthId", "monthlyBudget", "updatedAt"]
+    },
+    "BudgetMovement": {
+      "title": "BudgetMovement",
+      "description": "Movimiento financiero (gasto o ingreso) registrado en un mes.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID del propietario del movimiento.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "monthId": {
+          "type": "string",
+          "description": "Identificador del mes al que pertenece el movimiento.",
+          "enum": ["nov-2026", "oct-2026"],
+          "maxLength": 20
+        },
+        "type": {
+          "type": "string",
+          "description": "Tipo de movimiento financiero.",
+          "enum": ["expense", "income"]
+        },
+        "day": {
+          "type": "number",
+          "description": "Día del mes (1-31)."
+        },
+        "dateLabel": {
+          "type": "string",
+          "description": "Etiqueta corta de fecha.",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "fullDateLabel": {
+          "type": "string",
+          "description": "Etiqueta completa de fecha.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "category": {
+          "type": "string",
+          "description": "Categoría del gasto o ingreso.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "description": {
+          "type": "string",
+          "description": "Descripción del movimiento.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "shortDescription": {
+          "type": "string",
+          "description": "Descripción resumida para tarjetas.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "amount": {
+          "type": "number",
+          "description": "Monto positivo en COP."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "Medio de pago opcional.",
+          "maxLength": 40
+        },
+        "notes": {
+          "type": "string",
+          "description": "Observaciones opcionales.",
+          "maxLength": 300
+        },
+        "dateISO": {
+          "type": "string",
+          "description": "Fecha ISO opcional YYYY-MM-DD.",
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Marca temporal del servidor en la creación."
+        }
+      },
+      "required": [
+        "userId",
+        "monthId",
+        "type",
+        "day",
+        "dateLabel",
+        "fullDateLabel",
+        "category",
+        "description",
+        "shortDescription",
+        "amount",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Perfil privado del usuario autenticado (PII estrictamente aislada al propietario)."
+    },
+    "/users/{userId}/budgets/{monthId}": {
+      "schema": { "$ref": "#/entities/MonthlyBudget" },
+      "description": "Presupuesto mensual base del usuario."
+    },
+    "/users/{userId}/budgets/{monthId}/movements/{movementId}": {
+      "schema": { "$ref": "#/entities/BudgetMovement" },
+      "description": "Movimientos financieros privados del mes pertenecientes al usuario."
+    }
+  }
+}

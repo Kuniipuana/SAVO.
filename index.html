@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mi Presupuesto Mensual</title>
+    <meta name="description" content="Dashboard de control de gastos mensuales en pesos colombianos (COP) para visualizar tu saldo disponible, evolución diaria y últimos movimientos." />
+    <meta property="og:title" content="Mi Presupuesto Mensual" />
+    <meta property="og:description" content="Dashboard de control de gastos mensuales en pesos colombianos (COP) para visualizar tu saldo disponible, evolución diaria y últimos movimientos." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#176B4D" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <script>
+      try {
+        if (localStorage.getItem('savo-theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body class="bg-[#F5F6F5] dark:bg-[#111C18] text-[#17231D] dark:text-[#E8EBE9] antialiased selection:bg-[#E5F5EC] dark:selection:bg-[#064E38]/60 selection:text-[#064E38] dark:selection:text-[#A8E6C3]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
